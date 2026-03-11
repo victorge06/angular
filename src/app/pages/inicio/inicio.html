@@ -1,0 +1,35 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb" [style.color]="color">
+    <li class="breadcrumb-item active"
+        aria-current="page"
+        (click)="refresh()">
+      {{page}}
+    </li>
+
+    <li>
+      <input #colorpicker
+             type="color"
+             class="form-control form-control-color"
+             [(ngModel)]="color"
+             title="Elige tu color">
+    </li>
+
+    <li>
+      <input type="text"
+             [ngModel]="color"
+             (ngModelChange)="color = $event || '#ffffff'">
+    </li>
+
+    <li *ngIf="color!='#000000'">
+      Estilo agradable
+    </li>
+  </ol>
+</nav>
+
+<div class="notes-container">
+  <app-note *ngFor="let note of notes$ | async; trackBy: trackByNotes"
+            [note]="note"
+            (editNote)="editingNote(note)"
+            (removeNote)="removingNote(note)">
+  </app-note>
+</div>
